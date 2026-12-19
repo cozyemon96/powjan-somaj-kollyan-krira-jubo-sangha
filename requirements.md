@@ -1,0 +1,29 @@
+# Product Requirements — POWJAN Club Website
+
+## Goal
+
+Create a distinctive, responsive official-style website for POWJAN Somaj Kallyan Krira Jubo Sangha, a local community and sports club. The experience should feel richer than a generic club template and put neighborhood service alongside sport.
+
+## Required features
+
+1. Switch between Bangla and English from the main navigation; present Bangla content as a first-class layout.
+2. Memorable homepage with the club name, identity, message, and clear next actions.
+3. Club introduction and history section.
+4. Sports and social/community activity overview.
+5. Events and notices listing, with useful category filtering.
+6. Team/player and achievement showcase.
+7. Photo/activity gallery.
+8. Contact/location section.
+9. Responsive, keyboard-usable navigation and clear mobile presentation.
+
+## Truth and content boundaries
+
+- Do not invent a precise founding year, location/address, phone, social handle, officers, player identities, match score, trophy, fixture date, or club statistic.
+- Use clearly provisional sample event/activity content where needed to make the design tangible, and label generated imagery as representative. Replace with verified club content before public launch.
+- For unknown contact/location values, show an obvious “add confirmed details” placeholder, not a false map or invented link.
+- Do not implement membership intake, account login, or server-backed forms until requested and their data handling details are known.
+
+## Platform constraints
+
+- Static React/Vite frontend for the current scope; server and database stay disabled.
+- No canonical public URL is known yet, so do not emit a guessed canonical URL or absolute share URL.
