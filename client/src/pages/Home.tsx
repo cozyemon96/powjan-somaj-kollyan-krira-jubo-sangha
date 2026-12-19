@@ -35,7 +35,7 @@ const copy = {
     teamTitle: "একসাথে খেলি,\nএকসাথে এগোই।",
     teamCopy: "ক্লাবের খেলোয়াড়, স্বেচ্ছাসেবক ও সংগঠকদের পরিচয় এখানে যুক্ত হবে—সবার গল্পই এই পথচলার অংশ।",
     teamCta: "দলের পরিচিতি যোগ করুন",
-    gallery: "গ্যালারি / প্রতিনিধিত্বমূলক ছবি",
+    gallery: "গ্যালারি / ক্লাবের নিজস্ব ছবি",
     contactKicker: "যোগাযোগ",
     contactTitle: "আপনারও\nজায়গা আছে।",
     contactCopy: "সদস্য হতে, খেলতে বা কোনো উদ্যোগে যুক্ত হতে ক্লাবের সাথে কথা বলুন। প্রকাশের আগে নিশ্চিত ফোন নম্বর, ঠিকানা ও সামাজিক মাধ্যমের লিংক এখানে যোগ করুন।",
@@ -43,7 +43,7 @@ const copy = {
     phone: "যোগাযোগ নম্বর যোগ করুন",
     cta: "ক্লাবের সাথে যোগাযোগ",
     footer: "এলাকার জন্য। একসাথে।",
-    rep: "প্রতিনিধিত্বমূলক ভিজ্যুয়াল",
+    rep: "ক্লাবের নিজস্ব ছবি",
   },
   en: {
     nav: ["About", "What we do", "Events", "Gallery"], join: "Get involved",
@@ -57,11 +57,11 @@ const copy = {
     cards: [["01 / SPORT", "Play brings us together", "Football and other sports, where participation, teamwork and joy are the real wins."], ["02 / YOUTH", "Tomorrow, in young hands", "A place for local young people to share ideas, learn together and lead."], ["03 / COMMUNITY", "Here for one another", "Beyond sport: working together to build care, connection and a stronger neighborhood." ]],
     fixtures: "SAVE THE DATE", eventTitle: "Club news\n& gatherings", filters: ["All", "Sport", "Community"],
     events: [{kind:"Sport",title:"Friendly football match",detail:"Opposition, kickoff and ground details will be posted when confirmed.",date:"Date to be announced"},{kind:"Community",title:"For our neighborhood",detail:"Details of the next community initiative will be shared soon.",date:"More details soon"},{kind:"Sport",title:"Youth practice session",detail:"Participation details for new and returning players will be added here.",date:"Time to be announced"}],
-    provisional:"SAMPLE CONTENT · REPLACE WITH CONFIRMED DETAILS", highlights:"THE PEOPLE BEHIND IT", teamTitle:"Play together.\nMove forward.", teamCopy:"Meet the players, volunteers and organizers who make this club what it is. Their stories belong here.", teamCta:"Add club team details", gallery:"GALLERY / REPRESENTATIVE IMAGES", contactKicker:"SAY HELLO", contactTitle:"There’s room\nfor you here.", contactCopy:"Want to join, play or take part in an initiative? Get in touch. Add the club’s confirmed phone, address and social links before publishing.", address:"Add confirmed club address", phone:"Add confirmed contact number", cta:"Contact the club", footer:"For our neighborhood. Together.", rep:"Representative visual",
+    provisional:"SAMPLE CONTENT · REPLACE WITH CONFIRMED DETAILS", highlights:"THE PEOPLE BEHIND IT", teamTitle:"Play together.\nMove forward.", teamCopy:"Meet the players, volunteers and organizers who make this club what it is. Their stories belong here.", teamCta:"Add club team details", gallery:"GALLERY / CLUB ARCHIVE", contactKicker:"SAY HELLO", contactTitle:"There’s room\nfor you here.", contactCopy:"Want to join, play or take part in an initiative? Get in touch. Add the club’s confirmed phone, address and social links before publishing.", address:"Add confirmed club address", phone:"Add confirmed contact number", cta:"Contact the club", footer:"For our neighborhood. Together.", rep:"FROM THE CLUB ARCHIVE",
   },
 } as const;
 
-const photos = ["/manus-storage/public/async-images/LuV6X4XfHCwMW8LVlNLhEJ/image-2.webp", "/manus-storage/public/async-images/LuV6X4XfHCwMW8LVlNLhEJ/image-3.webp"];
+const photos = ["/images/powjan-tournament-1.jpg", "/images/powjan-old-2.jpg"];
 
 export default function Home() {
   const [lang, setLang] = useState<Language>("bn");
