@@ -2,7 +2,7 @@
 
 ## Product architecture
 
-A responsive public-facing bilingual (Bangla/English) website for POWJAN Somaj Kallyan Krira Jubo Sangha, built in the initialized React + Vite + TypeScript web project. The current request needs no sign-in, database, or server-backed submissions; the site remains a static frontend. Language selection is client-side and remembered in local storage. Navigation links jump to sections on the landing page; event category filters, sport-specific ranking tabs, and the mobile navigation are client-side interactions. Rankings are currently a public display scaffold with no fabricated teams/results and no admin persistence until the club supplies the rules and requests data management. Contact actions use only details that are later confirmed by the club; unknown phone, address, history dates, match results, member names, and statistics must not be fabricated.
+A responsive public-facing bilingual (Bangla/English) website for Powjan Somaj Kallyan Krira Jubo Sangha, built in the initialized React + Vite + TypeScript web project. The current request needs no sign-in, database, or server-backed submissions; the site remains a static frontend. Language selection is client-side. Desktop keeps the editorial landing page; phone layouts show one focused section at a time through a persistent five-item bottom navigation, with events, people, and contact available from More. Event category filters and sport-specific ranking tabs are client-side interactions. Rankings are currently a public display scaffold with no fabricated teams/results and no admin persistence until the club supplies the rules and requests data management. Contact actions use only details that are later confirmed by the club; unknown phone, address, history dates, match results, member names, and statistics must not be fabricated.
 
 Keep sample/event copy visibly provisional where it supplies illustrative content, and distinguish generated editorial images as representative visuals rather than documentary club photographs. The club should replace these with approved photographs and verified details before public launch.
 
@@ -14,11 +14,11 @@ Keep sample/event copy visibly provisional where it supplies illustrative conten
 
 **Color Philosophy:** deep evergreen and warm ivory evoke the local playing field and paper ephemera; a vivid lime accent gives the interface match-day energy; restrained burnt-orange cues add human warmth. Use high-contrast text and avoid national/team colors being used to imply official affiliation.
 
-**Layout Paradigm:** an editorial, asymmetric one-page journey: an oversized sideline hero, narrow vertical/side labels, overlapping scorecard-like panels, a wide announcement strip, and staggered photo cards rather than a uniform centered grid.
+**Layout Paradigm:** desktop uses an editorial, asymmetric one-page journey with an oversized sideline hero, scorecard-like panels, announcement strip, and staggered photo cards. On phones, content becomes short, single-section views reached from a fixed bottom dock; the gallery groups tournament scenes separately from the older team photo.
 
 **Signature Elements:** a hand-drawn pitch-line motif; match-ticket/fixture-card details with small numbered indices; a custom shield/ball monogram built from simple geometric strokes.
 
-**Interaction Philosophy:** direct and calm—language toggle stays visible, anchors are clear, filters provide instant feedback, the mobile menu opens accessibly, and reduced-motion preferences are respected.
+**Interaction Philosophy:** direct and calm—language toggle stays visible, desktop anchors are clear, phone section changes are one tap away, filters provide instant feedback, and reduced-motion preferences are respected.
 
 **Animation:** restrained entrances and hover lift only; no continuous distracting loops; honor `prefers-reduced-motion`.
 
