@@ -34,7 +34,7 @@ Create a distinctive, responsive official-style website for POWJAN Somaj Kallyan
 - Official Bengali name: **পৌজান সমাজ কল্যাণ ক্রীড়া যুব সংঘ**. In English, transliterate the local name as **Powjan** (not POWJAN or Pojan).
 - Link the official club Facebook group: https://www.facebook.com/share/g/1GX3j5CGCy/ .
 - Link Powjan TV separately as a local resident's page; it is **not** the club's page: https://www.facebook.com/share/1cnGVDbbAq/ .
-- Add a sport-ranking area for football, cricket, badminton, and other sports. The current ranking interface has sport-specific standings columns but must not show invented teams or results. Await the club's confirmed participants, results, scoring rules, and content.
+- Provide a dedicated, bilingual sports rankings view for football, cricket, badminton, and other sports, accessible from desktop and the persistent mobile navigation. Sport-specific table columns and empty states are shown, but no teams, players, positions, or results are invented. Await the club's confirmed participants, results, and scoring rules before publishing standings.
 - Contact details, logo, and more photos will be provided later.
 - Use **Powjan** as the short website/brand name, with the official Bengali club name as its subtitle; keep the longer English transliteration in explanatory copy and metadata where useful.
 - On phones, present the site as focused sections with persistent section navigation rather than one long page; keep the full editorial landing-page layout on larger screens.
