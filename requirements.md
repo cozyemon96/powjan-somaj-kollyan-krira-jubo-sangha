@@ -26,7 +26,7 @@ Create a distinctive, responsive official-style website for POWJAN Somaj Kallyan
 ## Platform constraints
 
 - Static React/Vite frontend for the current scope; server and database stay disabled.
-- No canonical public URL is known yet, so do not emit a guessed canonical URL or absolute share URL.
+- The verified production URL is `https://powjan-somaj-kollyan-krira-jubo-san.vercel.app/`; use it for canonical, social-sharing, and sitemap URLs.
 
 
 ## Added product direction (user-provided)

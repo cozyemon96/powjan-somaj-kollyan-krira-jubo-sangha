@@ -37,6 +37,6 @@ Keep sample/event copy visibly provisional where it supplies illustrative conten
 - Main source: `client/src/pages/Home.tsx` and `client/src/index.css`.
 - Global shell and language state: `client/src/App.tsx`.
 - Static public assets: `client/public/images/`.
-- SEO and meaningful no-JS fallback: `client/index.html`; site route manifest: `client/public/manus-routes.json`.
+- SEO metadata and meaningful no-JS fallback: `client/index.html`; crawler files: `client/public/robots.txt` and `client/public/sitemap.xml`; site route manifest: `client/public/manus-routes.json`.
 - Static runtime (`pnpm dev:static`) on port 3000; no API/backend or persistence is required for this phase.
 - Validate TypeScript with `pnpm check`, static build with `pnpm build:static`, and inspect the running HTTP response plus `/manus-routes.json`.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://powjan-somaj-kollyan-krira-jubo-san.vercel.app/sitemap.xml
