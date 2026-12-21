@@ -1,12 +1,26 @@
-# Architecture & Design — POWJAN Club Website
+# Architecture & Design — Powjan Community & Sports Platform
 
 ## Product architecture
 
-A responsive public-facing bilingual (Bangla/English) website for Powjan Somaj Kallyan Krira Jubo Sangha, built in the initialized React + Vite + TypeScript web project. The current request needs no sign-in, database, or server-backed submissions; the site remains a static frontend. Language selection is client-side. Desktop keeps the editorial home page with separate Club, Rankings, Village Info, and Contact destinations; phone layouts show one focused destination at a time through a persistent five-item bottom navigation. The sports rankings view offers client-side tabs for football, cricket, badminton, and other sports, with sport-specific column headers and a clear empty state. It contains no fabricated teams, players, positions, or results; administrative editing and persistence wait until the club confirms data and requests that capability. Contact actions use only details later confirmed by the club; unknown phone, address, history dates, match results, member names, and statistics must not be fabricated.
+Powjan is a bilingual public website backed by a secure management platform. The public frontend uses React 19, TypeScript, Vite 7, Wouter and Tailwind CSS 4. The repository also contains an Express/tRPC server, a Drizzle ORM/MySQL helper and a minimal users schema. The current production Vercel configuration builds only static frontend assets; it does not deploy the Express API. Therefore the full platform requires a deliberate API hosting and authentication decision before live writes can be enabled.
 
-Keep sample/event copy visibly provisional where it supplies illustrative content, and distinguish generated editorial images as representative visuals rather than documentary club photographs. The club should replace these with approved photographs and verified details before public launch.
+Keep the public website usable during the transition. Develop backend and admin features on a feature branch, and do not merge unfinished or mock-only admin behavior into production. All privileged operations must be checked server-side through role-aware procedures. Public routes read only approved/published records. Admin routes require an authenticated user and a server-verified role.
 
-## Design direction
+### Core domains
+
+- Identity and access: users, roles, sessions, controlled Owner bootstrap, audit log.
+- Membership: member profiles, applications, verification, committee terms and positions.
+- Publishing: notices, events, gallery/media assets, bilingual content and publish status.
+- Sports: sports, seasons, teams, players, team memberships, fixtures, match results and scoring rules. Standings are calculated from approved results.
+- Community: donor profiles with explicit consent and private-by-default visibility, institutions, verified emergency contacts and volunteer opportunities.
+
+Use normalized relational tables and migrations. Avoid browser localStorage as the source of truth. Record author IDs and timestamps. Use soft-delete/archive for historical records where appropriate. Validate and normalize every server write. Restrict public access to private member/donor fields. Audit role changes, publishing, result edits, donor visibility changes and destructive actions.
+
+### Deployment architecture — decision required
+
+The current static Vercel deployment can continue to serve the public frontend. The Express/tRPC API must be deployed to a Node-compatible host, with a managed MySQL database reachable from that host, unless the deployment strategy is intentionally changed. The existing Manus OAuth implementation is coupled to Manus platform configuration and must not be assumed to be a ready-to-use standalone Powjan login. Confirm the intended identity provider and API/database hosting before exposing sign-in or admin writes.
+
+### Design direction
 
 **Design Movement:** contemporary South Asian sports editorial, grounded in grassroots football culture and community notice-board ephemera.
 
@@ -14,29 +28,30 @@ Keep sample/event copy visibly provisional where it supplies illustrative conten
 
 **Color Philosophy:** deep evergreen and warm ivory evoke the local playing field and paper ephemera; a vivid lime accent gives the interface match-day energy; restrained burnt-orange cues add human warmth. Use high-contrast text and avoid national/team colors being used to imply official affiliation.
 
-**Layout Paradigm:** desktop uses an editorial, asymmetric one-page journey with an oversized sideline hero, scorecard-like panels, announcement strip, and staggered photo cards. On phones, content becomes short, single-section views reached from a fixed bottom dock; the gallery groups tournament scenes separately from the older team photo.
+**Layout Paradigm:** desktop uses an editorial, asymmetric journey with an oversized sideline hero, scorecard-like panels, announcement strip and staggered photo cards. On phones, content becomes short, single-section views reached from a fixed bottom dock.
 
 **Signature Elements:** a hand-drawn pitch-line motif; match-ticket/fixture-card details with small numbered indices; a custom shield/ball monogram built from simple geometric strokes.
 
-**Interaction Philosophy:** direct and calm—language toggle stays visible, desktop anchors are clear, phone section changes are one tap away, filters provide instant feedback, and reduced-motion preferences are respected.
+**Interaction Philosophy:** direct and calm—language toggle stays visible, navigation is clear, filters provide instant feedback, and reduced-motion preferences are respected.
 
 **Animation:** restrained entrances and hover lift only; no continuous distracting loops; honor `prefers-reduced-motion`.
 
-**Typography System:** expressive display face for Latin headlines and a readable Bengali family (Hind Siliguri) for Bengali headings/body, with system fallbacks; generous line-height and spacing for Bengali script. Keep tiny labels legible and avoid all-caps-only navigation.
+**Typography System:** expressive display face for Latin headlines and a readable Bengali family (Hind Siliguri) for Bengali headings/body, with system fallbacks; generous line-height and spacing for Bengali script.
 
 **Brand Essence:** a neighborhood club where sport builds stronger community; **energetic, welcoming, dependable**.
 
-**Brand Voice:** warm, proud, and action-oriented; not corporate or boastful. Example: “মাঠে একসাথে, এলাকায় একসাথে।” / “A stronger neighborhood starts together.” CTA example: “পরের আয়োজন দেখুন” / “See what’s next”.
+**Brand Voice:** warm, proud, and action-oriented; not corporate or boastful. Example: “মাঠে একসাথে, এলাকায় একসাথে।” / “A stronger neighborhood starts together.”
 
-**Wordmark & Logo:** a compact evergreen shield containing a pitch/ball monogram, paired with a two-line club name; the Latin club name uses bold condensed lettering, with Bangla retained in the lockup.
+**Wordmark & Logo:** a compact evergreen shield containing a pitch/ball monogram, paired with a two-line club name.
 
 **Signature Brand Color:** POWJAN Evergreen `#123B2E`.
 
-## Structure and quality
+## Source structure and quality
 
-- Main source: `client/src/pages/Home.tsx` and `client/src/index.css`.
-- Global shell and language state: `client/src/App.tsx`.
-- Static public assets: `client/public/images/`.
-- SEO metadata and meaningful no-JS fallback: `client/index.html`; crawler files: `client/public/robots.txt` and `client/public/sitemap.xml`; site route manifest: `client/public/manus-routes.json`.
-- Static runtime (`pnpm dev:static`) on port 3000; no API/backend or persistence is required for this phase.
-- Validate TypeScript with `pnpm check`, static build with `pnpm build:static`, and inspect the running HTTP response plus `/manus-routes.json`.
+- Public page: `client/src/pages/Home.tsx`; styles: `client/src/index.css`.
+- Global shell: `client/src/App.tsx`.
+- Public assets: `client/public/images/`.
+- SEO and no-JS fallback: `client/index.html`; crawler files: `client/public/robots.txt` and `client/public/sitemap.xml`.
+- Server entry: `server/_core/index.ts`; tRPC procedures: `server/_core/trpc.ts` and `server/routers.ts`.
+- Database helper/schema: `server/db.ts`, `drizzle/schema.ts`, `drizzle/`.
+- Validate TypeScript with `pnpm check`, static build with `pnpm build:static`, and server build with `pnpm build` after deployment configuration is updated. Run tests and authorization tests before release.
