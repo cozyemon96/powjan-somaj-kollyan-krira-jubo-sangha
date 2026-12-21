@@ -4,6 +4,7 @@ import type { Express, Request, Response } from "express";
 import { parse as parseCookieHeader } from "cookie";
 import { createRemoteJWKSet, jwtVerify, SignJWT } from "jose";
 import { getUserByOpenId, upsertUser } from "../db";
+import type { AuthenticatedUser } from "./sdk";
 
 const SESSION_COOKIE = "powjan_session";
 const STATE_COOKIE = "powjan_google_state";
@@ -209,7 +210,7 @@ export function registerGoogleAuthRoutes(app: Express) {
   });
 }
 
-export async function authenticateGoogleAdmin(req: Request) {
+export async function authenticateGoogleAdmin(req: Request): Promise<AuthenticatedUser | null> {
   const token = cookie(req, SESSION_COOKIE);
   const secret = process.env.POWJAN_SESSION_SECRET ?? "";
   if (!token || secret.length < 32) return null;
