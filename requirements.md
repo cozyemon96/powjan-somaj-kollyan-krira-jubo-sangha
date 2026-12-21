@@ -1,41 +1,58 @@
-# Product Requirements — POWJAN Club Website
+# Product Requirements — Powjan Community & Sports Platform
 
 ## Goal
 
-Create a distinctive, responsive official-style website for POWJAN Somaj Kallyan Krira Jubo Sangha, a local community and sports club. The experience should feel richer than a generic club template and put neighborhood service alongside sport.
+Build a bilingual public website and a secure community/sports management platform for **পৌজান সমাজ কল্যাণ ক্রীড়া যুব সংঘ (Powjan)**. Authorized club administrators must be able to maintain verified information without editing source code.
 
-## Required features
+## Public experience
 
-1. Switch between Bangla and English from the main navigation; present Bangla content as a first-class layout.
-2. Memorable homepage with the club name, identity, message, and clear next actions.
-3. Club introduction and history section.
-4. Sports and social/community activity overview.
-5. Events and notices listing, with useful category filtering.
-6. Team/player and achievement showcase.
-7. Photo/activity gallery.
-8. Contact/location section.
-9. Responsive, keyboard-usable navigation and clear mobile presentation.
+1. Bangla and English across navigation, content and records.
+2. Club identity, history, committee, activities and approved photo archive.
+3. Published notices and events with categories and dates.
+4. Sports hub for football, cricket, badminton and other sports: teams, players, seasons, fixtures, results and standings.
+5. Community services: consent-based blood donor directory, institutions, verified emergency/service contacts and volunteer opportunities.
+6. Contact/location details only when confirmed by the club.
+7. Responsive, keyboard-accessible desktop and mobile layouts.
 
-## Truth and content boundaries
+## Admin Dashboard
 
-- Do not invent a precise founding year, location/address, phone, social handle, officers, player identities, match score, trophy, fixture date, or club statistic.
-- Use clearly provisional sample event/activity content where needed to make the design tangible, and label generated imagery as representative. Replace with verified club content before public launch.
-- For unknown contact/location values, show an obvious “add confirmed details” placeholder, not a false map or invented link.
-- Do not implement membership intake, account login, or server-backed forms until requested and their data handling details are known.
+- Secure sign-in and server-enforced role-based access.
+- Overview of pending approvals and recent changes.
+- Manage members and membership requests.
+- Manage committee terms, positions and authorized staff roles.
+- Create, edit, preview, publish and archive notices, events and gallery items.
+- Manage sports, seasons, teams, players, fixtures, results and scoring rules.
+- Moderate donor profiles and community directory submissions.
+- Review audit logs and site settings.
 
-## Platform constraints
+## Roles
 
-- Static React/Vite frontend for the current scope; server and database stay disabled.
-- The verified production URL is `https://powjan-somaj-kollyan-krira-jubo-san.vercel.app/`; use it for canonical, social-sharing, and sitemap URLs.
+Use least-privilege roles: Owner, Admin, Editor, Sports Manager and Community Moderator. Only an existing Owner may grant elevated permissions. Public signup must never grant administrative access.
 
+## Truth, consent and privacy boundaries
 
-## Added product direction (user-provided)
+- Never invent a founding year, address, phone, officers, member identities, donor information, player identities, fixtures, scores, trophies, standings or club statistics.
+- Public content must be verified and explicitly published/approved.
+- Member and donor personal data is private by default. Donor publication requires explicit consent and a clear opt-in state.
+- Keep sensitive administrative actions auditable.
+- Use placeholders for unknown official details; do not publish false links or contacts.
+- Validate all writes on the server. UI visibility is not authorization.
 
-- Official Bengali name: **পৌজান সমাজ কল্যাণ ক্রীড়া যুব সংঘ**. In English, transliterate the local name as **Powjan** (not POWJAN or Pojan).
-- Link the official club Facebook group: https://www.facebook.com/share/g/1GX3j5CGCy/ .
-- Link Powjan TV separately as a local resident's page; it is **not** the club's page: https://www.facebook.com/share/1cnGVDbbAq/ .
-- Provide a dedicated, bilingual sports rankings view for football, cricket, badminton, and other sports, accessible from desktop and the persistent mobile navigation. Sport-specific table columns and empty states are shown, but no teams, players, positions, or results are invented. Await the club's confirmed participants, results, and scoring rules before publishing standings.
-- Contact details, logo, and more photos will be provided later.
-- Use **Powjan** as the short website/brand name, with the official Bengali club name as its subtitle; keep the longer English transliteration in explanatory copy and metadata where useful.
-- On phones, present the site as focused sections with persistent section navigation rather than one long page; keep the full editorial landing-page layout on larger screens.
-- Group the actual photos by their filenames/content: tournament-ground photos together and the older team photo in a separate archive/team group. Do not imply unverified event names or dates.
+## Platform and deployment constraints
+
+- Existing frontend: React/Vite/TypeScript, deployed as a static site on Vercel.
+- Existing repository also contains an Express/tRPC server scaffold and Drizzle/MySQL helper, but the current Vercel configuration only builds static assets. The current database schema contains only the auth user table.
+- Full platform scope supersedes the earlier static-only constraint. A production API host, database connection, authentication provider and initial Owner identity must be confirmed before live admin writes are enabled.
+- Do not run production migrations until database backup/restore is established.
+- Keep the existing public website working during the transition; develop on a feature branch and merge only after validation.
+- Canonical public URL remains `https://powjan-somaj-kollyan-krira-jubo-san.vercel.app/`.
+
+## Product direction already confirmed
+
+- Official Bengali name: **পৌজান সমাজ কল্যাণ ক্রীড়া যুব সংঘ**; short brand name: **Powjan**.
+- Official club Facebook group: https://www.facebook.com/share/g/1GX3j5CGCy/ .
+- Powjan TV is a separate local resident's page, not the club's official page: https://www.facebook.com/share/1cnGVDbbAq/ .
+- Sports rankings must not show invented teams, players, results or positions. Standings must be derived from approved results and approved sport/season scoring rules.
+- Club logo, more photos and verified contact details may be supplied later.
+- On phones, keep focused sections with persistent section navigation; retain the editorial landing-page feel on larger screens.
+- Keep tournament-ground photos and older team photos in separate archive groupings without inventing event names or dates.
