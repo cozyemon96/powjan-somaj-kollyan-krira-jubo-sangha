@@ -41,7 +41,8 @@ Use least-privilege roles: Owner, Admin, Editor, Sports Manager and Community Mo
 ## Platform and deployment constraints
 
 - Existing frontend: React/Vite/TypeScript, deployed as a static site on Vercel.
-- Existing repository also contains an Express/tRPC server scaffold and Drizzle/MySQL helper, but the current Vercel configuration only builds static assets. The current database schema contains only the auth user table.
+- Existing repository also contains an Express/tRPC server scaffold and Drizzle/MySQL helper. The Drizzle schema now includes the existing auth `users` table plus an initial normalized schema for members, committee history, notices, events, sports and gallery/media metadata. See `docs/DATABASE_MODULES.md`.
+- The current Vercel configuration only builds static assets. The Express API, persistent database provisioning, generated SQL migrations and API-to-frontend routing are not yet deployed or verified.
 - Full platform scope supersedes the earlier static-only constraint. A production API host, database connection, authentication provider and initial Owner identity must be confirmed before live admin writes are enabled.
 - Do not run production migrations until database backup/restore is established.
 - Keep the existing public website working during the transition; develop on a feature branch and merge only after validation.
