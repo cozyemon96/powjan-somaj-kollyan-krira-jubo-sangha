@@ -128,3 +128,34 @@
 @media(max-width:860px){.powjan-header{padding-left:18px;padding-right:18px}.powjan-brand small{max-width:155px}.powjan-nav{gap:0}.powjan-nav button{padding-left:8px;padding-right:8px;font-size:11px}.powjan-nav .powjan-join{margin-left:3px;padding-left:11px;padding-right:11px}}
 @media(max-width:700px){.rankings-hero::after{right:-145px;top:45%;width:230px;height:230px}.rankings-content{padding:35px 20px calc(110px + env(safe-area-inset-bottom))}.rankings-section-head{align-items:flex-start;flex-direction:column;gap:12px}.ranking-sport-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}.ranking-sport-tabs button{padding:9px 10px}.ranking-table-heading{padding:16px}.ranking-table-heading h2{font-size:20px}.ranking-empty-state{min-height:190px;padding:24px 18px}.ranking-empty-state p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.ranking-sport-tabs button{transition:none}}
+
+.update-filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+.update-filters button{min-height:40px;border:1px solid #d6ddd1;border-radius:999px;padding:8px 16px;background:#fffefa;color:#627064;font-size:12px}
+.update-filters button.active{border-color:var(--p-forest);background:var(--p-forest);color:#fff}
+.update-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.update-card{min-height:205px;padding:22px;background:#fffefa;border:1px solid #dce1d5}
+.update-card-heading{display:flex;align-items:center;gap:8px;color:#7e8b7e;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.update-card-heading svg{color:#9aaf39}
+.update-sample{display:inline-block;margin-top:20px;color:#987b35;font-size:9px;font-weight:700;letter-spacing:.7px}
+.update-card h3{margin:8px 0;color:var(--p-forest);font:500 22px/1.25 Oswald,"Hind Siliguri",sans-serif}
+.update-card p{margin:0;color:#6e796e;font-size:12px;line-height:1.75}
+.home-emergency{margin-top:16px}
+.club-showcase-card{min-width:0}
+.club-gallery>div:first-child p{max-width:560px;color:#68746a;font-size:13px;line-height:1.7}
+.empty-directory{min-height:150px;display:flex;align-items:center;gap:14px;margin-top:25px;padding:24px;border:1px dashed #c4cdc0;color:#788377}
+.empty-directory svg{flex:none;color:#899641}
+.empty-directory p{margin:0;font-size:13px;line-height:1.7}
+.village-feature-grid article{position:relative;text-align:left;padding:27px;border:1px solid #d8ded0;background:#fffefa;min-height:190px;color:var(--p-forest)}
+.village-feature-grid article>svg{color:#8ea52d}
+.village-feature-grid article h3{font:500 25px Oswald,"Hind Siliguri",sans-serif;margin:28px 0 8px}
+.village-feature-grid article p{font-size:12px;line-height:1.7;color:#6e796e;max-width:260px}
+.contact-join{text-decoration:none}
+.powjan-site button:focus-visible,.powjan-site a:focus-visible{outline:3px solid #a6b63c;outline-offset:3px}
+@media(max-width:700px){
+  .update-card-grid{grid-template-columns:1fr}
+  .update-card{min-height:0}
+  .home-emergency{padding:22px 18px}
+  .contact-grid{grid-template-columns:1fr}
+  .empty-directory{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.update-filters button{transition:none}}

@@ -4,6 +4,8 @@
 
 A responsive public-facing bilingual (Bangla/English) website for Powjan Somaj Kallyan Krira Jubo Sangha, built in the initialized React + Vite + TypeScript web project. The current request needs no sign-in, database, or server-backed submissions; the site remains a static frontend. Language selection is client-side. Desktop keeps the editorial home page with separate Club, Rankings, Village Info, and Contact destinations; phone layouts show one focused destination at a time through a persistent five-item bottom navigation. The sports rankings view offers client-side tabs for football, cricket, badminton, and other sports, with sport-specific column headers and a clear empty state. It contains no fabricated teams, players, positions, or results; administrative editing and persistence wait until the club confirms data and requests that capability. Contact actions use only details later confirmed by the club; unknown phone, address, history dates, match results, member names, and statistics must not be fabricated.
 
+The home update list has client-side category filters and clearly labeled illustrative samples until confirmed notices or event details are supplied. Club history, committee, player profiles, achievements, donor contacts, and local directories remain explicit verification placeholders. Link only the confirmed official Facebook group as the club channel; identify Powjan TV separately as a local resident's page.
+
 Keep sample/event copy visibly provisional where it supplies illustrative content, and distinguish generated editorial images as representative visuals rather than documentary club photographs. The club should replace these with approved photographs and verified details before public launch.
 
 ## Design direction
