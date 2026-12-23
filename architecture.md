@@ -2,7 +2,7 @@
 
 ## Product architecture
 
-Powjan is a bilingual public website backed by a secure management platform. The public frontend uses React 19, TypeScript, Vite 7, Wouter and Tailwind CSS 4. The repository also contains an Express/tRPC server, a Drizzle ORM/MySQL helper and a minimal users schema. The current production Vercel configuration builds only static frontend assets; it does not deploy the Express API. Therefore the full platform requires a deliberate API hosting and authentication decision before live writes can be enabled.
+Powjan is a bilingual public website backed by a secure management platform. The public frontend uses React 19, TypeScript, Vite 7, Wouter and Tailwind CSS 4. The repository contains an Express/tRPC server and a Drizzle ORM/MySQL data layer. The current production Vercel configuration builds only static frontend assets; it does not deploy the Express API. Therefore the full platform requires a deliberate API hosting and authentication decision before live writes can be enabled.
 
 Keep the public website usable during the transition. Develop backend and admin features on a feature branch, and do not merge unfinished or mock-only admin behavior into production. All privileged operations must be checked server-side through role-aware procedures. Public routes read only approved/published records. Admin routes require an authenticated user and a server-verified role.
 
@@ -15,6 +15,20 @@ Keep the public website usable during the transition. Develop backend and admin 
 - Community: donor profiles with explicit consent and private-by-default visibility, institutions, verified emergency contacts and volunteer opportunities.
 
 Use normalized relational tables and migrations. Avoid browser localStorage as the source of truth. Record author IDs and timestamps. Use soft-delete/archive for historical records where appropriate. Validate and normalize every server write. Restrict public access to private member/donor fields. Audit role changes, publishing, result edits, donor visibility changes and destructive actions.
+
+### Content data model foundation
+
+The first Drizzle schema foundation is in `drizzle/schema.ts`; its detailed table map, relationships, publication rules and migration status are documented in `docs/DATABASE_MODULES.md`.
+
+The schema retains the existing `users` table and adds these domain tables:
+
+- Media: `media_assets` stores object-storage metadata and storage keys, not binary files or permanent public URLs.
+- Members/committee: `members`, `committee_terms`, `committee_positions`, `committee_assignments`.
+- Publishing: `notices`, `events`.
+- Sports: `sports`, `sports_seasons`, `sports_teams`, `sports_season_teams`, `sports_team_members`, `sports_fixtures`.
+- Gallery: `gallery_albums`, `gallery_items`.
+
+This is a schema-only foundation. SQL migration generation/application, repository services, tRPC CRUD procedures, production database provisioning and API deployment remain separate tasks. Member contact fields are private by default. Public read models must explicitly select safe fields, and published sports standings must be derived only from approved completed fixtures.
 
 ### Deployment architecture — decision required
 
